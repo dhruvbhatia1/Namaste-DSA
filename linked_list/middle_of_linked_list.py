@@ -1,8 +1,7 @@
 # Definition for singly-linked list.
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
+from linked_list.list_node import ListNode
+
+
 class Solution:
     def middleNode(self, head: ListNode | None) -> ListNode | None:
         slow = fast = head

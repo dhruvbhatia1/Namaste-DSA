@@ -1,11 +1,8 @@
 # Definition for singly-linked list.
 from typing import Optional
 
+from linked_list.list_node import ListNode
 
-class ListNode:
-    def __init__(self, x):
-        self.val = x
-        self.next = None
 
 class Solution:
     def hasCycle_approach1(self, head: Optional[ListNode]) -> bool:
