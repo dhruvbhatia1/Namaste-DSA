@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why cut at zero? · DSA practice</title>
+<link rel="stylesheet" href="../assets/study.css">
+<header>Python DSA practice · Greedy algorithms</header>
+<main>
+  <h1>Why cut at zero?</h1>
+  <p>Given a string with equal numbers of L and R, divide it into as many balanced pieces as possible. Each piece needs equal counts of both letters. Keep every letter in order. <a href="https://leetcode.com/problems/split-a-string-in-balanced-strings/">LeetCode 1221</a></p>
+  <p>Track <code>balance = count(L) − count(R)</code> from the start. For <code>LLRR</code>, the values are 1, 2, 1, 0. Only the final position gives a balanced prefix.</p>
+  <h2>Predict the maximum</h2>
+  <p>Trace <strong><code>LRRLLRRL</code></strong> on paper. Mark each place you would cut, including the end.</p>
+  <form>
+    <label for="pieces">How many pieces?</label>
+    <input id="pieces" type="number" min="1" max="8" required>
+    <button>Check</button>
+    <output for="pieces" aria-live="polite"></output>
+  </form>
+  <h2>Defend your choice</h2>
+  <p>An interviewer asks whether waiting for a later cut could give you more pieces. Explain where every legal cut must occur. Then explain why you can take all those cuts together.</p>
+  <details>
+    <summary>Compare your reasoning</summary>
+    <p>Every piece contributes zero to the balance. At any boundary, all the pieces so far add up to zero. That limits the number of pieces to the number of times the running balance reaches zero after reading a letter.</p>
+    <p>Between consecutive zeros, the change in balance is zero, so each piece is balanced. Cutting at every return reaches that upper bound. Skipping one loses a piece.</p>
+  </details>
+  <p>Now code it from memory in Python. Explain the time and extra space aloud. Ask Codex for a hint or paste your attempt for feedback.</p>
+</main>
+<footer><a href="../reference/running-balance.html">Running balance reference</a> · <a href="../strings/split_string_in_balanced_strings.py">Compare your Python approaches</a></footer>
+<script>
+  const form = document.querySelector("form");
+  const pieces = document.querySelector("#pieces");
+  const feedback = document.querySelector("output");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const guess = pieces.valueAsNumber;
+    if (guess === 4) {
+      feedback.textContent = "Correct! LR | RL | LR | RL. The balance is 0 at positions 2, 4, 6 and 8.";
+    } else if (guess < 4) {
+      feedback.textContent = "You can split further. Check the balance after every second letter.";
+    } else {
+      feedback.textContent = "Each piece needs at least two letters. How many pairs fit in eight letters?";
+    }
+  });
+  pieces.addEventListener("input", () => { feedback.textContent = ""; });
+</script>
+</html>

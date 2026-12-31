@@ -1,0 +1,6 @@
+interface:
+  display_name: "Teach Python DSA"
+  short_description: "Get a hint, review an attempt, or walk through a solution"
+  default_prompt: "Use $teach to help me reason through my Python DSA attempt one hint at a time."
+policy:
+  allow_implicit_invocation: false

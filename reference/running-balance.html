@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running balance · DSA reference</title>
+<link rel="stylesheet" href="../assets/study.css">
+<header>Python DSA reference · Strings</header>
+<main>
+  <h1>Running balance</h1>
+  <p>After each character, <code>balance</code> equals the number of Ls minus the number of Rs seen so far. This statement stays true at every step, which makes it a loop invariant.</p>
+  <h2>Trace a negative balance</h2>
+  <p><code>R R L L R L</code> gives <code>−1, −2, −1, 0, −1, 0</code>. Cut after letters 4 and 6 to get <code>RRLL | RL</code>. Negative values simply mean more Rs so far.</p>
+  <h2>Explain optimality</h2>
+  <p>Every valid boundary requires a zero prefix balance. Every pair of consecutive zero positions encloses a balanced piece. Count every return to zero, excluding the empty prefix.</p>
+  <h2>State the cost</h2>
+  <p>One update per character takes O(n) time. Two counters use O(1) auxiliary space under the usual interview model. The function returns a count, so it can skip storing the pieces.</p>
+  <p>For a follow-up, consider <code>LRL</code>. The first two characters balance, but the final L has no partner. The original problem guarantees a balanced input.</p>
+</main>
+<footer><a href="../lessons/0001-balanced-cuts.html">Practice the proof</a> · <a href="https://leetcode.com/problems/split-a-string-in-balanced-strings/">LeetCode 1221 constraints</a></footer>
+</html>
